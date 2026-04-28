@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
-import { store } from "@/lib/store";
+import { seedUser1 } from "@/services/firestore";
+
+export async function POST() {
+  const result = await seedUser1();
+  return NextResponse.json(result);
+}
 
 export async function GET() {
-  return NextResponse.json({
-    users: [...store.users.values()],
-    portfolios: [...store.portfolios.values()],
-    transactions: [...store.transactions.values()],
-    orders: [...store.orders.values()],
-  });
+  const result = await seedUser1();
+  return NextResponse.json(result);
 }

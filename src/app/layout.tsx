@@ -3,6 +3,10 @@ import { Geist } from "next/font/google";
 import "./globals.css";
 import { QueryProvider } from "@/providers/QueryProvider";
 import { ToastProvider } from "@/providers/ToastProvider";
+import { seedUser1 } from "@/services/firestore";
+
+// Seed SQLite with user1 + portfolio1 on first boot if not already present
+await seedUser1();
 
 const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 
